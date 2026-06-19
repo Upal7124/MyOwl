@@ -1,9 +1,10 @@
 import { FaSearch } from "react-icons/fa";
 import MySyllabusBody from "./MySyllabusBody";
 import { useState } from "react";
+import AddSyllabus from "./AddSyllabus";
 const MySyllabus = () => {
   const [searchTerm, setSearchTerm] = useState("");
-
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="h-full bg-gradient-to-br from-[#0F172A] via-[#111827] to-[#1E293B] px-6 py-10">
       <div className="flex justify-center">
@@ -46,10 +47,14 @@ const MySyllabus = () => {
           />
         </div>
         <div className="px-10 py-5">
-          <button className=" text-white font-bold p-2 bg-[#1E293B] rounded-2xl  hover:border-blue-500 hover:scale-105 transition-all duration-300 hover:cursor-pointer">
+          <button
+            className=" text-white font-bold p-2 bg-[#1E293B] rounded-2xl  hover:border-blue-500 hover:scale-105 transition-all duration-300 hover:cursor-pointer"
+            onClick={() => setIsOpen(true)}
+          >
             {" "}
             ADD +{" "}
           </button>
+          <AddSyllabus isOpen={isOpen} setIsOpen={setIsOpen} />
         </div>
       </div>
       <div className="py-10">
