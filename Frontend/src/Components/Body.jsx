@@ -1,9 +1,11 @@
 import { IoMdContact } from "react-icons/io";
-import Form from "./form";
+import Form from "./Form";
 import { useState } from "react";
 import SignUp from "./SignUp";
+import Timer from "./Timer";
 
 const Body = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLogin, setIsLogin] = useState(false);
   return (
     <div
@@ -109,10 +111,15 @@ const Body = () => {
         duration-500
       "
       >
-        {isLogin ? (
+        {isAuthenticated ? (
+          <Timer />
+        ) : isLogin ? (
           <SignUp setIsLogin={setIsLogin} />
         ) : (
-          <Form setIsLogin={setIsLogin} />
+          <Form
+            setIsLogin={setIsLogin}
+            setIsAuthenticated={setIsAuthenticated}
+          />
         )}
       </div>
     </div>

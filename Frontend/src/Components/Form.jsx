@@ -1,10 +1,43 @@
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-const Form = ({ setIsLogin }) => {
+const Form = ({ setIsLogin, setIsAuthenticated }) => {
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  async function handleLogin(e) {
+    e.preventDefault();
+
+    if (!email || !password) {
+      alert("Please enter email and password");
+      return;
+    }
+    try {
+      const response = await fetch("http://localhost:5000/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
+      const data = await response.json();
+
+      if (data.success) {
+        setIsAuthenticated(true);
+      } else {
+        alert(data.message);
+      }
+    } catch (err) {
+      alert("Could not login");
+    }
+  }
+
   return (
     <form
+      onSubmit={handleLogin}
       className="
         bg-[#1E293B]
         w-[420px]
@@ -43,6 +76,8 @@ const Form = ({ setIsLogin }) => {
 
         <input
           type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           placeholder="personx@example.com"
           className="
             w-full
@@ -81,6 +116,8 @@ const Form = ({ setIsLogin }) => {
         <div className="relative">
           <input
             type={showPassword ? "text" : "password"}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter Password"
             className="
         w-full
@@ -122,6 +159,7 @@ const Form = ({ setIsLogin }) => {
 
       {/* Button */}
       <button
+        type="submit"
         className="
           w-full
           bg-[#3B82F6]
